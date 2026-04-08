@@ -1,10 +1,10 @@
-export interface Game {
+export interface GameRow {
   id: string;
   title: string;
   platform: string[];
 }
 
-let games: Game[] = [
+let games: GameRow[] = [
   { id: "1", title: "Zelda, Tears of the Kingdom", platform: ["Switch"] },
   { id: "2", title: "Final Fantasy 7 Remake", platform: ["PS5", "Xbox"] },
   { id: "3", title: "Elden Ring", platform: ["PS5", "Xbox", "PC"] },
@@ -12,19 +12,19 @@ let games: Game[] = [
   { id: "5", title: "Pokemon Scarlet", platform: ["PS5", "Xbox", "PC"] },
 ];
 
-interface Author {
+export interface AuthorRow {
   id: string;
   name: string;
   verified: boolean;
 }
 
-let authors: Author[] = [
+let authors: AuthorRow[] = [
   { id: "1", name: "mario", verified: true },
   { id: "2", name: "yoshi", verified: false },
   { id: "3", name: "peach", verified: true },
 ];
 
-interface Review {
+export interface ReviewRow {
   id: string;
   rating: number;
   content: string;
@@ -32,7 +32,7 @@ interface Review {
   game_id: string;
 }
 
-let reviews: Review[] = [
+let reviews: ReviewRow[] = [
   { id: "1", rating: 9, content: "lorem ipsum", author_id: "1", game_id: "2" },
   { id: "2", rating: 10, content: "lorem ipsum", author_id: "2", game_id: "1" },
   { id: "3", rating: 7, content: "lorem ipsum", author_id: "3", game_id: "3" },
