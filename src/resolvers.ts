@@ -1,4 +1,4 @@
-import db from "@/db/data";
+import db, { type Game } from "@/db/data";
 
 export const resolvers = {
   Query: {
@@ -28,6 +28,17 @@ export const resolvers = {
       };
       db.games.push(newGame);
       return newGame;
+    },
+    updateGame: (_, args) => {
+      let updated: Game | undefined;
+      db.games = db.games.map((game) => {
+        if (game.id !== args.id) {
+          return game;
+        }
+        updated = { ...game, ...args.updates };
+        return updated;
+      });
+      return updated;
     },
   },
 };
