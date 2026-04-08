@@ -9,4 +9,14 @@ export const resolvers = {
     game: (_, args) => db.games.find((game) => game.id === args.id),
     author: (_, args) => db.authors.find((author) => author.id === args.id),
   },
+  Game: {
+    reviews: (parent) => db.reviews.filter((review) => review.game_id === parent.id),
+  },
+  Review: {
+    author: (parent) => db.authors.find((author) => author.id === parent.author_id),
+    game: (parent) => db.games.find((game) => game.id === parent.game_id),
+  },
+  Author: {
+    reviews: (parent) => db.reviews.filter((reviews) => reviews.author_id === parent.id),
+  },
 };
