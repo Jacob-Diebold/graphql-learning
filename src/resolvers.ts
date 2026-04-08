@@ -19,4 +19,15 @@ export const resolvers = {
   Author: {
     reviews: (parent) => db.reviews.filter((reviews) => reviews.author_id === parent.id),
   },
+  Mutation: {
+    deleteGame: (_, args) => (db.games = db.games.filter((game) => game.id !== args.id)),
+    addGame: (_, args) => {
+      const newGame = {
+        ...args.game,
+        id: Math.floor(Math.random() * 10000).toString(),
+      };
+      db.games.push(newGame);
+      return newGame;
+    },
+  },
 };
