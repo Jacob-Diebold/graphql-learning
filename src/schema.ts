@@ -15,7 +15,7 @@ export const typeDefs = `#graphql
     verified: Boolean!
   }
   type Query {
-    review: [Reviews]
+    reviews: [Review]
     games: [Game]
     authors: [Author]
   }
